@@ -1,7 +1,7 @@
 import { Router } from "express";
-import healthRoute from "./routes/healthRoute.js";
-import authRouter from "./routes/authRoutes.js";
-import chatsRouter from "./routes/chatRoutes.js";
+import healthRoute from "./routes/healthRoute";
+import authRouter from "./routes/authRoutes";
+import chatsRouter from "./routes/chatRoutes";
 
 const router = Router();
 router.use("/api/health", healthRoute);
