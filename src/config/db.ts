@@ -1,9 +1,14 @@
 
+import mongoose from "mongoose";
+import { MONGO_URI } from "../env";
+
 const connectDB = async (): Promise<void> => {
-  const mongoURI = process.env.MONGODB_URI;
-  if (mongoURI === undefined) {
-    throw new Error("MONGODB_URI is required");
+  try{
+      await mongoose.connect(MONGO_URI);
+  } catch (error) {
+      console.error("Failed to connect to MongoDB:", error);
+      process.exit(1);
   }
-}
+};
 
 export default connectDB;

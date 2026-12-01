@@ -3,9 +3,15 @@ import {
   BadRequestError,
   NotFoundError,
   NotImplementedError,
+  UnauthorizedError,
 } from "../utils/error.js";
 
 export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
+  if (error instanceof UnauthorizedError) {
+    res.status(401).json({ error: error.message });
+    return;
+  }
+
   if (error instanceof BadRequestError) {
     res.status(400).json({ error: error.message });
     return;

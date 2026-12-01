@@ -7,4 +7,7 @@ connectDB().then(() => {
   app.listen(PORT, () => {
     console.log(`Server is running on http://localhost:${PORT}`);
   });
+}).catch((error: unknown) => {
+  console.error("Failed to start server:", error);
+  process.exitCode = 1;
 });

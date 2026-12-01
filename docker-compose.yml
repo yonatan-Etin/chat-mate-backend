@@ -2,9 +2,11 @@ services:
   api:
     build:
       context: .
+    env_file:
+      - .env
     environment:
-      PORT: 3001
-      MONGODB_URI: mongodb://mongo:27017/chat_mate
+      MONGO_URI: mongodb://mongo:27017/chatmate
+      JWT_SECRET: ${JWT_SECRET}
     ports:
       - "3001:3001"
     depends_on:
@@ -15,11 +17,12 @@ services:
   mongo:
     image: mongo:8.0
     ports:
-      - "127.0.0.1:27017:27017"
+      - "27017:27017"
     volumes:
       - mongo_data:/data/db
     healthcheck:
-      test: ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
+      test:
+        ["CMD", "mongosh", "--quiet", "--eval", "db.adminCommand('ping').ok"]
       interval: 5s
       timeout: 5s
       retries: 10

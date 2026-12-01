@@ -12,6 +12,13 @@ export class BadRequestError extends Error {
   }
 }
 
+export class UnauthorizedError extends Error {
+  constructor(message = "Unauthorized") {
+    super(message);
+    this.name = "UnauthorizedError";
+  }
+}
+
 export class NotImplementedError extends Error {
   constructor(message = "Not implemented") {
     super(message);
