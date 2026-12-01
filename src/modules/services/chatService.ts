@@ -1,4 +1,4 @@
-import * as chatRepository from "../repositories/chat.js";
+import * as chatRepository from "../repositories/chatRepository.js";
 import { MessageRole } from "../models/types.js";
 
 export const listChats = () => chatRepository.listChats();

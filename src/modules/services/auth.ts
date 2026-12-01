@@ -1,5 +1,12 @@
-import * as authRepository from "../repositories/authRepository.js";
+import jwt from "jsonwebtoken";
+import { JWT_SECRET, USER_NAME, USER_PASSWORD } from "@/env";
+import { UnauthorizedError } from "@/utils/error.js";
+import type { LoginCredentials } from "../types/authTypes";
 
-export const login = (credentials: unknown) => {
-    return authRepository.login(credentials);
+export const login = ({ userName, password }: LoginCredentials): string => {
+  if (userName !== USER_NAME || password !== USER_PASSWORD) {
+    throw new UnauthorizedError("Invalid credentials");
+  }
+
+  return jwt.sign({}, JWT_SECRET, { expiresIn: "1h" });
 };

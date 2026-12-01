@@ -7,4 +7,5 @@ export const zChatSchema = z.object({
 });
 
 export const zChatIdSchema = zChatSchema.shape.chatId;
+
 export const zChatTitleSchema = zChatSchema.shape.title;

@@ -1,5 +1,5 @@
 import type { RequestHandler } from "express";
-import * as chatService from "../services/chat.js";
+import * as chatService from "../services/chatService.js";
 import {
   zChatIdSchema,
   zChatTitleSchema,

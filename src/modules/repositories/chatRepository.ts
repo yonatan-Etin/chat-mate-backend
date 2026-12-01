@@ -1,4 +1,4 @@
-import { NotImplementedError } from "../../utils/error.js";
+import { NotImplementedError } from "@/utils/error.js";
 import type { Message } from "../models/types.js";
 
 export const listChats = async (): Promise<never> => {
