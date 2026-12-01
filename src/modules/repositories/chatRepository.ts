@@ -1,8 +1,9 @@
 import { NotImplementedError } from "@/utils/error.js";
-import type { Message } from "../models/types.js";
+import { chats } from "../models/chat.js";
+import type { ChatListType, MessageType } from "../types/chatTypes.js";
 
-export const listChats = async (): Promise<never> => {
-  throw new NotImplementedError("Listing chats is not implemented");
+export const getChats = async (): Promise<ChatListType[]> => {
+  return await chats.find({}, {}).select("-messages").sort({ updatedAt: -1 });
 };
 
 export const createChat = async (_title: string): Promise<never> => {
@@ -13,10 +14,7 @@ export const getChat = async (_chatId: string): Promise<never> => {
   throw new NotImplementedError("Getting a chat is not implemented");
 };
 
-export const addMessage = async (
-  _chatId: string,
-  _message: Pick<Message, "role" | "content">,
-): Promise<never> => {
+export const addMessage = async (_chatId: string, _message: Promise<MessageType>): Promise<never> => {
   throw new NotImplementedError("Adding chat messages is not implemented");
 };
 

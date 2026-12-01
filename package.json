@@ -20,6 +20,9 @@
     "url": "https://github.com/yonatan-etin/chat-mate-backend/issues"
   },
   "homepage": "https://github.com/yonatan-etin/chat-mate-backend#readme",
+  "prettier": {
+    "printWidth": 120
+  },
   "dependencies": {
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",

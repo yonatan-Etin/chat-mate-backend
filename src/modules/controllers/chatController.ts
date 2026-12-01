@@ -1,44 +1,58 @@
-import type { RequestHandler } from "express";
+import type { NextFunction, Request, Response } from "express";
 import * as chatService from "../services/chatService.js";
-import {
-  zChatIdSchema,
-  zChatTitleSchema,
-} from "../schemas/chatSchema.js";
+import { zChatIdSchema, zChatTitleSchema } from "../schemas/chatSchema.js";
 
-export const getChats: RequestHandler = async (_req, res) => {
-  res.json(await chatService.listChats());
+export const getChats = async (_req: Request, res: Response, next: NextFunction): Promise<void> => {
+  try {
+    const chats = await chatService.getChats();
+
+    res.status(200).json(chats);
+  } catch (error) 
+  {
+    next(error);
+  }
 };
 
-export const createChat: RequestHandler = async (req, res) => {
-  const parsedTitle = zChatTitleSchema.safeParse(req.body?.title);
-  if (!parsedTitle.success) throw parsedTitle.error;
+export const createChat = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const title = zChatTitleSchema.parse(req.body?.title);
 
-  res.status(201).json(await chatService.createChat(parsedTitle.data));
+    const reply = await chatService.createChat(title);
+    res.status(201).json(reply);
+  } catch (error) {
+    next(error);
+  }
 };
 
-export const getChat: RequestHandler = async (req, res) => {
-  const parsedChatId = zChatIdSchema.safeParse(req.params.chatId);
-  if (!parsedChatId.success) throw parsedChatId.error;
+export const getChat = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const chatId = zChatIdSchema.parse(req.params.chatId);
 
-  res.json(await chatService.getChat(String(parsedChatId.data)));
+    const chat = await chatService.getChat(String(chatId));
+    res.status(200).json(chat);
+  } catch (error) {
+    next(error);
+  }
 };
 
-export const addMessage: RequestHandler = async (req, res) => {
-  const parsedChatId = zChatIdSchema.safeParse(req.params.chatId);
-  if (!parsedChatId.success) throw parsedChatId.error;
+export const addMessage = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const chatId = zChatIdSchema.parse(req.params.chatId);
 
-  res.status(201).json(
-    await chatService.addMessage(
-      String(parsedChatId.data),
-      req.body?.content,
-    ),
-  );
+    const result = await chatService.addMessage(String(chatId), req.body?.content);
+    res.status(201).json(result);
+  } catch (error) {
+    next(error);
+  }
 };
 
-export const deleteChat: RequestHandler = async (req, res) => {
-  const parsedChatId = zChatIdSchema.safeParse(req.params.chatId);
-  if (!parsedChatId.success) throw parsedChatId.error;
+export const deleteChat = async (req: Request, res: Response, next: NextFunction) => {
+  try {
+    const chatId = zChatIdSchema.parse(req.params.chatId);
 
-  await chatService.deleteChat(String(parsedChatId.data));
-  res.status(204).end();
+    await chatService.deleteChat(String(chatId));
+    res.status(204).end();
+  } catch (error) {
+    next(error);
+  }
 };
