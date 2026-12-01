@@ -14,7 +14,7 @@ Stop the containers with `docker compose down`. The database volume is kept so d
 
 ## Run locally
 
-Set `MONGODB_URI` to a reachable MongoDB connection string (for example, `mongodb://127.0.0.1:27017/chat_mate`), then run:
+Copy `.env.example` to `.env` and set `MONGO_URI` to a reachable MongoDB connection string (for example, `mongodb://127.0.0.1:27017/chat_mate`), then run:
 
 ```sh
 npm install
