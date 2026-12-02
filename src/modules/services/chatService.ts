@@ -2,15 +2,11 @@ import * as chatRepository from "../repositories/chatRepository.js";
 import { NotFoundError } from "../../utils/error.js";
 import type { Chat, ChatListItemType, MessageInput, MessageType } from "../types/chatTypes.js";
 import { getBotResponse } from "./botService.js";
-import { MAX_MESSAGES_PER_CHAT } from "@/utils/const.js";
-import { ConversationLimitExceededError } from "@/utils/exception.js";
+import { MAX_MESSAGES_PER_CHAT } from "../../utils/const.js";
+import { ConversationLimitExceededError } from "../../utils/exception.js";
 
 export const getChats = async (): Promise<ChatListItemType[]> => {
   return await chatRepository.getChats();
-};
-
-export const createChat = (title: string): Promise<Chat> => {
-  return chatRepository.createChat(title);
 };
 
 export const getChat = async (chatId: string): Promise<Chat> => {
@@ -21,6 +17,14 @@ export const getChat = async (chatId: string): Promise<Chat> => {
   }
 
   return chat;
+};
+
+export const createChat = (title: string): Promise<Chat> => {
+  return chatRepository.createChat(title);
+};
+
+export const deleteChat = (chatId: string) => {
+  return chatRepository.deleteChat(chatId);
 };
 
 export const messageExchange = async (chatId: string, message: MessageInput): Promise<MessageType | undefined> => {
@@ -42,8 +46,4 @@ export const messageExchange = async (chatId: string, message: MessageInput): Pr
   const reply = await chatRepository.addMessage(chatId, botResponse);
 
   return reply;
-};
-
-export const deleteChat = (chatId: string) => {
-  return chatRepository.deleteChat(chatId);
 };

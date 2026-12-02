@@ -7,6 +7,6 @@ import chatsRouter from "./routes/chatRoutes.js";
 const router = Router();
 router.use("/health", healthRoute);
 router.use("/auth", authRouter);
-router.use("/chats", verifyAuth, chatsRouter);
+router.use("/chat", verifyAuth, chatsRouter);
 
 export default router;

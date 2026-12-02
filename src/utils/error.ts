@@ -18,3 +18,9 @@ export class NotFoundError extends AppError {
     super(404, message);
   }
 }
+
+export class BotApiError extends AppError {
+  constructor(message: string) {
+    super(502, message);
+  }
+}

@@ -1,6 +1,6 @@
 import type { ErrorRequestHandler, Response } from "express";
 import { ZodError } from "zod";
-import { AppError } from "@/utils/error";
+import { AppError } from "../utils/error.js";
 
 export const errorHandler: ErrorRequestHandler = (error, _req, res: Response, _next) => {
   if (error instanceof ZodError) {
