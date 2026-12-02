@@ -1,5 +1,5 @@
 import mongoose, { Schema } from "mongoose";
-import { MessageRole, type ChatType, type MessageType } from "../types/chatTypes.js";
+import { MessageRole, type Chat, type MessageType } from "../types/chatTypes.js";
 
 export const messageSchema = new Schema<MessageType>(
   {
@@ -19,7 +19,7 @@ export const messageSchema = new Schema<MessageType>(
   },
 );
 
-export const chatSchema = new Schema<ChatType>(
+export const chatSchema = new Schema<Chat>(
   {
     title: { type: String, required: true },
     messages: { type: [messageSchema], default: [] },
@@ -37,4 +37,4 @@ export const chatSchema = new Schema<ChatType>(
   },
 );
 
-export const chats = mongoose.model<ChatType>("Chat", chatSchema);
+export const chats = mongoose.model<Chat>("Chat", chatSchema);

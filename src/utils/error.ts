@@ -1,27 +1,20 @@
-export class NotFoundError extends Error {
-  constructor(message = "Resource not found") {
+export class AppError extends Error {
+  statusCode: number;
+
+  constructor(statusCode: number, message: string) {
     super(message);
-    this.name = "NotFoundError";
+    this.statusCode = statusCode;
   }
 }
 
-export class BadRequestError extends Error {
-  constructor(message = "Bad request") {
-    super(message);
-    this.name = "BadRequestError";
+export class UnauthorizedError extends AppError {
+  constructor(message: string) {
+    super(401, message);
   }
 }
 
-export class UnauthorizedError extends Error {
-  constructor(message = "Unauthorized") {
-    super(message);
-    this.name = "UnauthorizedError";
-  }
-}
-
-export class NotImplementedError extends Error {
-  constructor(message = "Not implemented") {
-    super(message);
-    this.name = "NotImplementedError";
+export class NotFoundError extends AppError {
+  constructor(message: string) {
+    super(404, message);
   }
 }

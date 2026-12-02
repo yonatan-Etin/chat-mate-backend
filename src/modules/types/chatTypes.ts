@@ -1,4 +1,4 @@
-import type { ObjectId } from "mongoose";
+import type { Types } from "mongoose";
 
 export enum MessageRole {
   user = "user",
@@ -6,18 +6,23 @@ export enum MessageRole {
 }
 
 export type MessageType = {
-  _id: ObjectId;
+  _id: Types.ObjectId;
   role: MessageRole;
   content: string;
   createdAt: Date;
 };
 
-export type ChatType = {
-  _id: ObjectId;
+export type MessageInput = {
+  role: MessageRole;
+  content: string;
+};
+
+export type Chat = {
+  _id: Types.ObjectId;
   title: string;
   messages: MessageType[];
   createdAt: Date;
   updatedAt: Date;
 };
 
-export type ChatListType = Omit<ChatType, "messages">;
+export type ChatListItemType = Omit<Chat, "messages" | "updatedAt">;

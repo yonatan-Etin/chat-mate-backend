@@ -1,32 +1,18 @@
-import type { ErrorRequestHandler } from "express";
-import {
-  BadRequestError,
-  NotFoundError,
-  NotImplementedError,
-  UnauthorizedError,
-} from "../utils/error.js";
+import type { ErrorRequestHandler, Response } from "express";
+import { ZodError } from "zod";
+import { AppError } from "@/utils/error";
 
-export const errorHandler: ErrorRequestHandler = (error, _req, res, _next) => {
-  if (error instanceof UnauthorizedError) {
-    res.status(401).json({ error: error.message });
+export const errorHandler: ErrorRequestHandler = (error, _req, res: Response, _next) => {
+  if (error instanceof ZodError) {
+    res.status(400).json({ statusCode: 400, message: "Invalid input" });
     return;
   }
 
-  if (error instanceof BadRequestError) {
-    res.status(400).json({ error: error.message });
-    return;
-  }
-
-  if (error instanceof NotFoundError) {
-    res.status(404).json({ error: error.message });
-    return;
-  }
-
-  if (error instanceof NotImplementedError) {
-    res.status(501).json({ error: error.message });
+  if (error instanceof AppError) {
+    res.status(error.statusCode).json({ statusCode: error.statusCode, message: error.message });
     return;
   }
 
   console.error("Request failed", error);
-  res.status(500).json({ error: "Internal server error" });
+  res.status(500).json({ statusCode: 500, message: "Internal server error" });
 };

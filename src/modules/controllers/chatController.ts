@@ -1,24 +1,23 @@
 import type { NextFunction, Request, Response } from "express";
 import * as chatService from "../services/chatService.js";
-import { zChatIdSchema, zChatTitleSchema } from "../schemas/chatSchema.js";
+import { zChatIdSchema, zChatTitleSchema, zMessageSchema } from "../schemas/chatSchema.js";
 
 export const getChats = async (_req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
     const chats = await chatService.getChats();
 
     res.status(200).json(chats);
-  } catch (error) 
-  {
+  } catch (error) {
     next(error);
   }
 };
 
 export const createChat = async (req: Request, res: Response, next: NextFunction) => {
   try {
-    const title = zChatTitleSchema.parse(req.body?.title);
+    const input = zChatTitleSchema.parse(req.body);
+    const chat = await chatService.createChat(input.title);
 
-    const reply = await chatService.createChat(title);
-    res.status(201).json(reply);
+    res.status(201).json(chat);
   } catch (error) {
     next(error);
   }
@@ -35,12 +34,14 @@ export const getChat = async (req: Request, res: Response, next: NextFunction) =
   }
 };
 
-export const addMessage = async (req: Request, res: Response, next: NextFunction) => {
+export const messageExchange = async (req: Request, res: Response, next: NextFunction) => {
   try {
     const chatId = zChatIdSchema.parse(req.params.chatId);
+    const message = zMessageSchema.parse(req.body);
 
-    const result = await chatService.addMessage(String(chatId), req.body?.content);
-    res.status(201).json(result);
+    const reply = await chatService.messageExchange(chatId, message);
+
+    res.status(201).json(reply);
   } catch (error) {
     next(error);
   }
