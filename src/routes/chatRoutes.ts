@@ -1,14 +1,13 @@
 import { Router } from "express";
 import * as chatController from "../modules/controllers/chatController.js";
 
-export const chatsRouter = Router();
+const chatsRouter = Router();
 
+chatsRouter.get("/:chatId", chatController.getChat)
 chatsRouter.get("/", chatController.getChats);
+
 chatsRouter.post("/", chatController.createChat);
-
-chatsRouter.get("/:chatId", chatController.getChat);
-chatsRouter.post("/:chatId/messages", chatController.addMessage);
-
+chatsRouter.patch("/:chatId", chatController.messageExchange);
 chatsRouter.delete("/:chatId", chatController.deleteChat);
 
 export default chatsRouter;

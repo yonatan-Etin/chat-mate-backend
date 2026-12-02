@@ -9,11 +9,12 @@ dotenv.config();
 
 const app = express();
 
-app.use(cors({origin: ALLOWED_ORIGIN }));
+app.use(cors({ origin: ALLOWED_ORIGIN }));
 
 app.use(express.json());
 
-app.use(BASE_ROUTE, apiRoutes, errorHandler);
+app.use(BASE_ROUTE, apiRoutes);
 
+app.use(errorHandler);
 
 export default app;
