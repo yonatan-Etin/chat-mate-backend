@@ -8,6 +8,11 @@ export const errorHandler: ErrorRequestHandler = (error, _req, res: Response, _n
     return;
   }
 
+  if (error.type === "entity.parse.failed") {
+    res.status(400).json({ statusCode: 400, message: "Invalid JSON" });
+    return;
+  }
+
   if (error instanceof AppError) {
     res.status(error.statusCode).json({ statusCode: error.statusCode, message: error.message });
     return;

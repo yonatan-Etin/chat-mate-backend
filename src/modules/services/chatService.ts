@@ -32,16 +32,11 @@ export const messageExchange = async (chatId: string, message: MessageInput): Pr
 
   const chat = await getChat(chatId);
 
-  if (!chat) {
-    throw new NotFoundError("Chat not found");
-  }
-
   if (chat.messages.length >= MAX_MESSAGES_PER_CHAT) {
     throw new ConversationLimitExceededError("Conversation message limit exceeded");
   }
 
-  const chatHistory = chat.messages;
-  const botResponse = await getBotResponse(chatHistory);
+  const botResponse = await getBotResponse(chat.messages);
 
   const reply = await chatRepository.addMessage(chatId, botResponse);
 
