@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken";
 import { JWT_SECRET, USER_NAME, USER_PASSWORD } from "../../env.js";
-import { UnauthorizedError } from "../../utils/error.js";
+import { UnauthorizedError } from "../../utils/exception.js";
 import { TOKEN_EXPIRATION_TIME } from "../../utils/const.js";
 import type { LoginCredentials } from "../types/authTypes.js";
 

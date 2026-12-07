@@ -1,7 +1,7 @@
 import type { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
 import { JWT_SECRET } from "../env.js";
-import { UnauthorizedError } from "../utils/error.js";
+import { UnauthorizedError } from "../utils/exception.js";
 
 const verifyAuth = (req: Request, _res: Response, next: NextFunction) => {
   const token = req.headers.authorization?.match(/^Bearer\s+(\S+)$/i)?.[1];
