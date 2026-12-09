@@ -7,6 +7,7 @@ services:
     environment:
       MONGO_URI: mongodb://mongo:27017/chatmate
       JWT_SECRET: ${JWT_SECRET}
+      BOT_API_KEY : ${BOT_API_KEY}
       USER_NAME: ${USER_NAME}
       USER_PASSWORD: ${USER_PASSWORD}
     ports:

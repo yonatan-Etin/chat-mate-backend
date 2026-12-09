@@ -1,9 +1,9 @@
-import type { RequestHandler } from "express";
+import type { Request, Response, NextFunction } from "express";
 import jwt from "jsonwebtoken";
-import { JWT_SECRET } from "../env";
-import { UnauthorizedError } from "../utils/error";
+import { JWT_SECRET } from "../env.js";
+import { UnauthorizedError } from "../utils/exception.js";
 
-const verifyAuth: RequestHandler = (req, _res, next) => {
+const verifyAuth = (req: Request, _res: Response, next: NextFunction) => {
   const token = req.headers.authorization?.match(/^Bearer\s+(\S+)$/i)?.[1];
 
   if (!token) {

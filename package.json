@@ -15,7 +15,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/yonatan-etin/chat-mate-backend/issues"
   },
@@ -24,6 +24,7 @@
     "printWidth": 120
   },
   "dependencies": {
+    "@google/genai": "^3.6.1",
     "cors": "^2.8.6",
     "dotenv": "^18.0.10",
     "express": "^5.3.0",

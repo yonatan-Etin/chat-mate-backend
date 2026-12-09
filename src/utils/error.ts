@@ -7,14 +7,8 @@ export class AppError extends Error {
   }
 }
 
-export class UnauthorizedError extends AppError {
+export class BotApiError extends AppError {
   constructor(message: string) {
-    super(401, message);
-  }
-}
-
-export class NotFoundError extends AppError {
-  constructor(message: string) {
-    super(404, message);
+    super(502, message);
   }
 }
