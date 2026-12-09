@@ -1,5 +1,5 @@
 import { Router } from "express";
-import healthRoute from "./routes/healthRoute.js";
+import healthRoute from "./routes/healthRoutes.js";
 import authRouter from "./routes/authRoutes.js";
 import verifyAuth from "./middleware/verifyAuth.js";
 import chatsRouter from "./routes/chatRoutes.js";
