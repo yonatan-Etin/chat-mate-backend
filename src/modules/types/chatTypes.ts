@@ -1,8 +1,8 @@
 import type { Types } from "mongoose";
 
 export enum MessageRole {
-  user = "user",
-  assistant = "assistant",
+  User = "user",
+  Assistant = "assistant",
 }
 
 export type MessageType = {

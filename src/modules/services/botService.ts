@@ -6,7 +6,7 @@ import { MessageRole, type MessageType } from "../types/chatTypes.js";
 
 export const getBotResponse = async (messageHistory: MessageType[]) => {
   const formattedHistory = messageHistory.map(({ role, content }) => ({
-    type: role === MessageRole.assistant ? ("model_output" as const) : ("user_input" as const),
+    type: role === MessageRole.Assistant ? ("model_output" as const) : ("user_input" as const),
     content: [{ type: "text" as const, text: content }],
   }));
 
@@ -25,7 +25,7 @@ export const getBotResponse = async (messageHistory: MessageType[]) => {
     }
 
     return {
-      role: MessageRole.assistant,
+      role: MessageRole.Assistant,
       content: interaction.output_text,
     };
   } catch (error) {
