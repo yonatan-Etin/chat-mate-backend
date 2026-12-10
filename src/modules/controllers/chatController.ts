@@ -8,7 +8,6 @@ export const getChats = async (_req: Request, res: Response, next: NextFunction)
 
     res.status(200).json(chats);
   } catch (error) {
-    
     next(error);
   }
 };
@@ -20,7 +19,6 @@ export const createChat = async (req: Request, res: Response, next: NextFunction
 
     res.status(201).json(chat);
   } catch (error) {
-    
     next(error);
   }
 };
@@ -33,7 +31,6 @@ export const getChat = async (req: Request, res: Response, next: NextFunction) =
     
     res.status(200).json(chat);
   } catch (error) {
-    
     next(error);
   }
 };
@@ -47,7 +44,6 @@ export const messageExchange = async (req: Request, res: Response, next: NextFun
 
     res.status(201).json(reply);
   } catch (error) {
-    
     next(error);
   }
 };
@@ -60,7 +56,6 @@ export const deleteChat = async (req: Request, res: Response, next: NextFunction
     
     res.status(204).end();
   } catch (error) {
-    
     next(error);
   }
 };
