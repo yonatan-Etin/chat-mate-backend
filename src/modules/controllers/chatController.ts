@@ -12,10 +12,10 @@ export const getChats = async (_req: Request, res: Response, next: NextFunction)
   }
 };
 
-export const createChat = async (req: Request, res: Response, next: NextFunction) => {
+export const createChat = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
-    const input = zChatTitleSchema.parse(req.body);
-    const chat = await chatService.createChat(input.title);
+    const parsedBody = zChatTitleSchema.parse(req.body);
+    const chat = await chatService.createChat(parsedBody.title);
 
     res.status(201).json(chat);
   } catch (error) {
@@ -23,24 +23,22 @@ export const createChat = async (req: Request, res: Response, next: NextFunction
   }
 };
 
-export const getChat = async (req: Request, res: Response, next: NextFunction) => {
+export const getChat = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
-    const chatId = zChatIdSchema.parse(req.params.chatId);
-    
-    const chat = await chatService.getChat(String(chatId));
-    
+    const parsedChatId = zChatIdSchema.parse(req.params.chatId);
+    const chat = await chatService.getChat(parsedChatId);
+
     res.status(200).json(chat);
   } catch (error) {
     next(error);
   }
 };
 
-export const messageExchange = async (req: Request, res: Response, next: NextFunction) => {
+export const messageExchange = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
-    const chatId = zChatIdSchema.parse(req.params.chatId);
-    const message = zMessageSchema.parse(req.body);
-
-    const reply = await chatService.messageExchange(chatId, message);
+    const parsedChatId = zChatIdSchema.parse(req.params.chatId);
+    const parsedMessage = zMessageSchema.parse(req.body);
+    const reply = await chatService.messageExchange(parsedChatId, parsedMessage);
 
     res.status(201).json(reply);
   } catch (error) {
@@ -48,12 +46,12 @@ export const messageExchange = async (req: Request, res: Response, next: NextFun
   }
 };
 
-export const deleteChat = async (req: Request, res: Response, next: NextFunction) => {
+export const deleteChat = async (req: Request, res: Response, next: NextFunction): Promise<void> => {
   try {
-    const chatId = zChatIdSchema.parse(req.params.chatId);
+    const parsedChatId = zChatIdSchema.parse(req.params.chatId);
 
-    await chatService.deleteChat(String(chatId));
-    
+    await chatService.deleteChat(parsedChatId);
+
     res.status(204).end();
   } catch (error) {
     next(error);

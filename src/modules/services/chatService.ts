@@ -22,22 +22,26 @@ export const createChat = (title: string): Promise<Chat> => {
   return chatRepository.createChat(title);
 };
 
-export const deleteChat = (chatId: string) => {
-  return chatRepository.deleteChat(chatId);
+export const deleteChat = async (chatId: string): Promise<void> => {
+  const deletedChat = await chatRepository.deleteChat(chatId);
+
+  if (!deletedChat) {
+    throw new NotFoundError("Chat not found");
+  }
 };
 
 export const messageExchange = async (chatId: string, message: MessageInput): Promise<MessageType | undefined> => {
-  await chatRepository.addMessage(chatId, message);
-
   const chat = await getChat(chatId);
 
-  if (chat.messages.length >= MAX_MESSAGES_PER_CHAT) {
+  if (chat.messages.length > MAX_MESSAGES_PER_CHAT) {
     throw new ConversationLimitExceededError("Conversation message limit exceeded");
   }
 
-  const botResponse = await getBotResponse(chat.messages);
+  await chatRepository.addMessage(chatId, message);
 
-  const reply = await chatRepository.addMessage(chatId, botResponse);
+  const botResponse = await getBotResponse(chat.messages, message);
 
-  return reply;
+  const savedBotResponse = await chatRepository.addMessage(chatId, botResponse);
+
+  return savedBotResponse;
 };
