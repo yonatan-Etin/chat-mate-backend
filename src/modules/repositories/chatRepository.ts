@@ -25,6 +25,6 @@ export const addMessage = async (chatId: string, message: MessageInput): Promise
   return chat?.messages.at(-1);
 };
 
-export const deleteChat = async (chatId: string): Promise<void> => {
-  await chats.findByIdAndDelete(chatId);
+export const deleteChat = async (chatId: string): Promise<Chat | null> => {
+  return await chats.findByIdAndDelete(chatId);
 };

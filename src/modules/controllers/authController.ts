@@ -9,7 +9,6 @@ export const login = (req: Request, res: Response, next: NextFunction) => {
 
     res.json({ token });
   } catch (error) {
-    
     next(error);
   }
 };

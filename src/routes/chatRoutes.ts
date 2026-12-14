@@ -6,8 +6,8 @@ const chatsRouter = Router();
 chatsRouter.get("/:chatId", chatController.getChat)
 chatsRouter.get("/", chatController.getChats);
 
+chatsRouter.post("/:chatId/messages", chatController.messageExchange);
 chatsRouter.post("/", chatController.createChat);
-chatsRouter.patch("/:chatId", chatController.messageExchange);
 chatsRouter.delete("/:chatId", chatController.deleteChat);
 
 export default chatsRouter;

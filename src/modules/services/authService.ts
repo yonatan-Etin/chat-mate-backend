@@ -1,7 +1,7 @@
 import jwt from "jsonwebtoken";
-import { JWT_SECRET, USER_NAME, USER_PASSWORD } from "../../env.js";
+import { JWT_SECRET } from "../../env.js";
 import { UnauthorizedError } from "../../utils/exception.js";
-import { TOKEN_EXPIRATION_TIME } from "../../utils/const.js";
+import { TOKEN_EXPIRATION_TIME, USER_NAME, USER_PASSWORD } from "../../utils/const.js";
 import type { LoginCredentials } from "../types/authTypes.js";
 
 export const login = ({ userName, password }: LoginCredentials): string => {

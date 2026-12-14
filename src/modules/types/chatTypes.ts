@@ -1,8 +1,8 @@
 import type { Types } from "mongoose";
 
 export enum MessageRole {
-  user = "user",
-  assistant = "assistant",
+  User = "user",
+  Assistant = "assistant",
 }
 
 export type MessageType = {
@@ -12,10 +12,7 @@ export type MessageType = {
   createdAt: Date;
 };
 
-export type MessageInput = {
-  role: MessageRole;
-  content: string;
-};
+export type MessageInput = Omit<MessageType, "_id" | "createdAt">;
 
 export type Chat = {
   _id: Types.ObjectId;
