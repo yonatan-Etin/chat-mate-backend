@@ -5,7 +5,7 @@ services:
     env_file:
       - .env
     environment:
-      MONGO_URI: mongodb://mongo:27017/chatmate
+      MONGO_URI: ${MONGO_URI}
       JWT_SECRET: ${JWT_SECRET}
       BOT_API_KEY : ${BOT_API_KEY}
     ports:
