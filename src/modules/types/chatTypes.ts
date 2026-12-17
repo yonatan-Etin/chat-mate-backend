@@ -23,3 +23,8 @@ export type Chat = {
 };
 
 export type ChatListItemType = Omit<Chat, "messages" | "updatedAt">;
+
+export type MessageExchangeResult = {
+  userMessage: MessageType;
+  botMessage: MessageType;
+};

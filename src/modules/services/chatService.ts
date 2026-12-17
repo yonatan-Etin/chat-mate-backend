@@ -1,5 +1,5 @@
 import * as chatRepository from "../repositories/chatRepository.js";
-import type { Chat, ChatListItemType, MessageInput, MessageType } from "../types/chatTypes.js";
+import type { Chat, ChatListItemType, MessageExchangeResult, MessageInput, MessageType } from "../types/chatTypes.js";
 import { getBotResponse } from "./botService.js";
 import { MAX_MESSAGES_PER_CHAT } from "../../utils/const.js";
 import { ConversationLimitExceededError, NotFoundError } from "../../utils/exception.js";
@@ -30,18 +30,29 @@ export const deleteChat = async (chatId: string): Promise<void> => {
   }
 };
 
-export const messageExchange = async (chatId: string, message: MessageInput): Promise<MessageType | undefined> => {
+export const messageExchange = async (chatId: string, message: MessageInput): Promise<MessageExchangeResult> => {
   const chat = await getChat(chatId);
 
   if (chat.messages.length > MAX_MESSAGES_PER_CHAT) {
     throw new ConversationLimitExceededError("Conversation message limit exceeded");
   }
 
-  await chatRepository.addMessage(chatId, message);
+  const savedUserMessage = await chatRepository.addMessage(chatId, message);
+
+  if (!savedUserMessage) {
+    throw new NotFoundError("Failed to save user message");
+  }
 
   const botResponse = await getBotResponse(chat.messages, message);
 
-  const savedBotResponse = await chatRepository.addMessage(chatId, botResponse);
+  const savedBotMessage = await chatRepository.addMessage(chatId, botResponse);
+ 
+  if (!savedBotMessage) {
+    throw new NotFoundError("Failed to save bot message");
+  }
 
-  return savedBotResponse;
+  return {
+    userMessage: savedUserMessage,
+    botMessage: savedBotMessage,
+  };
 };

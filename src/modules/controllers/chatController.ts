@@ -38,9 +38,9 @@ export const messageExchange = async (req: Request, res: Response, next: NextFun
   try {
     const parsedChatId = zChatIdSchema.parse(req.params.chatId);
     const parsedMessage = zMessageSchema.parse(req.body);
-    const reply = await chatService.messageExchange(parsedChatId, parsedMessage);
+    const exchange = await chatService.messageExchange(parsedChatId, parsedMessage);
 
-    res.status(201).json(reply);
+    res.status(201).json(exchange);
   } catch (error) {
     next(error);
   }
